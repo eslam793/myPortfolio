@@ -54,19 +54,6 @@ export const projectsData = [
 ];
 
 ```
-
-### 2. Contact & Node Mapping
-
-```javascript
-export const contactData = {
-  email: "eslamashraf3110@gmail.com",
-  phone: "+201156473718",
-  linkedin: "[https://www.linkedin.com/in/eslam-ashraf-e793/](https://www.linkedin.com/in/eslam-ashraf-e793/)",
-  github: "[https://github.com/eslamemoo](https://github.com/eslamemoo)"
-};
-
-```
-
 ---
 
 ## 📂 Architecture Mapping
