@@ -20,7 +20,6 @@ export const profile = {
   now: [
     'Rolling out timesheets and settlements in Elhabib App',
     'Building the ESP32-S3 desk display for statusHub',
-    'Downscaling CMIP6 projections for the Helwan study',
   ],
 };
 
@@ -103,17 +102,6 @@ export const projects = [
     tags: ['Python', 'FastAPI', 'MCP', 'SQLite', 'Docker'],
   },
   {
-    id: 'helwan',
-    title: 'Helwan Thermal Comfort',
-    subtitle: 'Co-authored research, Cairo University',
-    status: 'research',
-    description:
-      'How a spa town became an industrial city, and what it did to its climate. The study compares ' +
-      'observatory records from the early 1900s with modern data, then projects outdoor thermal ' +
-      'discomfort to 2041–2060 using ML-downscaled CMIP6 scenarios.',
-    tags: ['Python', 'pandas', 'CMIP6', 'Machine learning'],
-  },
-  {
     id: 'mylogix',
     title: 'MyLogix',
     subtitle: 'Offline-first tasks, journal and notes',
@@ -134,16 +122,6 @@ export const projects = [
       'wildcard TLS through Cloudflare DNS. It hosts a Gitea instance, the APIs above, ' +
       'and this site. Admin panels stay off the public internet.',
     tags: ['Linux', 'Docker', 'Nginx', 'Gitea', 'Cloudflare'],
-  },
-  {
-    id: 'screener',
-    title: 'Systematic Review Screener',
-    subtitle: 'Desktop tool for researchers, a collaboration',
-    status: 'active',
-    description:
-      'A tool that helps researchers screen papers for systematic reviews, built together with a researcher. ' +
-      'I own the new PyQt6 desktop interface, built in phases with Windows as the main target.',
-    tags: ['Python', 'PyQt6'],
   },
   {
     id: 'mytools',
