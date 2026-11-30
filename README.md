@@ -1,98 +1,83 @@
-# ⚡ myPortfolio
+# eslamashraf.dev
 
-![React](https://img.shields.io/badge/React-19.0-blue?style=flat-square&logo=react)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.0-06B6D4?style=flat-square&logo=tailwindcss)
-![Framer Motion](https://img.shields.io/badge/Framer_Motion-Animated-black?style=flat-square&logo=framer)
-![Vite](https://img.shields.io/badge/Vite-Bundler-646CFF?style=flat-square&logo=vite)
+Source for my personal portfolio at **[eslamashraf.dev](https://eslamashraf.dev)**: a terminal-styled,
+single-page site built with React 19, Vite, Tailwind CSS 4 and Framer Motion, served from a Docker
+container on my own VPS.
 
-A high-performance, responsive, and minimalist developer portfolio heavily inspired by a low-level Linux/Unix terminal interface. Built with strict separation of concerns, the application implements an asynchronous console boot-up sequence, dynamic system data mapping, and live hardware telemetry layouts.
+![Preview](public/og.png)
 
-## 📸 Interface Preview
+## Editing content
 
-*(Drop your portfolio screenshot here)*
-`![Portfolio Preview](./assets/preview.png)`
+All content (bio, "currently" list, skills, projects, contact links) lives in
+[`src/data/portfolioData.js`](src/data/portfolioData.js). Components only render it, so updating the
+site normally means editing that one file.
 
-## ✨ Core Features
+Project entries support:
 
-* **Real-time Terminal Boot Pipeline:** Simulates sequential micro-kernel environment synchronization utilizing asynchronous React staging hooks.
-* **Decoupled Data Architecture:** All projects, credentials, system logging specs, and layout metrics are driven dynamically by static constants in a single configuration file. No UI code editing is required to update content.
-* **Fluid Mobile Component Architecture:** Eliminates rigid word-breaks and screen clipping. Headers are locked using fluid typography scales, and textual nodes leverage clean alignment parameters.
-* **Dynamic Complexity & Progress Trackers:** Projects render discrete, state-driven progression graphics (`0-100%`) directly linked to pipeline metadata. Finished repositories dynamically strip tracking elements to display a clean `// COMPLETED_NODE` flag.
-* **Pure Terminal Visual Layout:** Deep dark-mode parameters with subtle glowing interactive elements, explicit border tracking highlights, and structural CRT emulation overlays.
+| field         | notes                                                               |
+| ------------- | ------------------------------------------------------------------- |
+| `status`      | `live`, `active` (in progress), `research` or `done`                |
+| `links.live`  | optional public URL, shown as **visit**                             |
+| `links.repo`  | optional public repo, shown as **source**; omit it for private code |
 
----
-
-## 🛠️ Configuration & Customization
-
-To completely update the content displayed on your live portfolio, modify your metadata inside `src/data/portfolioData.js`:
-
-### 1. Repo Tracking & Complexity Engine
-Control active progress graphs or clear them out globally via states (`ACTIVE` / `DONE`):
-
-```javascript
-export const projectsData = [
-  {
-    id: "statusHub",
-    title: "StatusHub - Control Center",
-    description: "A dark, highly customized system monitoring suite...",
-    tags: ["React", "Python", "FastAPI"],
-    githubLink: "[https://github.com/eslamemoo/statusHub](https://github.com/eslamemoo/statusHub)",
-    complexity: "CRITICAL",
-    status: "ACTIVE",  // Renders a dynamic colored tracking bar
-    progress: 85       // Length mapping factor (0 - 100)
-  },
-  {
-    id: "mytools",
-    title: "MyTools Utility",
-    description: "A modular, plugin-based utility platform written in C++ and Qt...",
-    tags: ["C++", "Qt", "CMake"],
-    githubLink: "[https://github.com/eslamemoo/MyTools](https://github.com/eslamemoo/MyTools)",
-    complexity: "STABLE",
-    status: "DONE",    // Automatically strips the tracking bar to display completion flag
-    progress: 100
-  }
-];
-
-```
----
-
-## 📂 Architecture Mapping
+## Local development
 
 ```bash
+npm ci
+npm run dev       # http://localhost:5173
+npm run lint
+npm run build     # outputs dist/
+```
+
+## Project layout
+
+```
 src/
-├── App.jsx                 # Monolithic Core Layout & Animation Stages
-├── main.jsx                # Render Mount Context
-├── assets/                 # Vector Graphics & SVG Assets
-│   ├── github.svg
-│   └── linkedin.svg
-└── data/
-    └── portfolioData.js    # Decoupled Data Layer
-
+  data/portfolioData.js   all site content
+  components/             Prompt, Typewriter, Panel, ProjectCard, Contact
+  App.jsx                 page layout
+  index.css               Tailwind theme, fonts, global styles
+public/                   favicon, og.png (social preview), robots.txt, sitemap.xml
+docker/                   Nginx config used inside the container
+deploy/nginx/             host Nginx vhost (TLS + reverse proxy)
+Dockerfile                multi-stage build: node -> nginx-unprivileged
+docker-compose.yml        runs the container on 127.0.0.1:8012
 ```
 
----
+## Deployment (VPS)
 
-## 🚀 Installation & Deployment
+The container serves the built site on port 8080 internally, published only on
+`127.0.0.1:8012`. The host Nginx terminates TLS with the wildcard certificate and proxies to it.
 
-**1. Clone the repository and install dependencies:**
+**First deploy**
 
 ```bash
-npm install
+# 1. get the code
+git clone https://github.com/eslam793/myPortfolio.git /srv/portfolio-src
+cd /srv/portfolio-src
 
+# 2. build and start the container
+docker compose up -d --build
+curl -s http://127.0.0.1:8012/healthz      # -> ok
+
+# 3. point the host Nginx at it
+cp deploy/nginx/eslamashraf.dev.conf /etc/nginx/sites-available/eslamashraf.dev
+nginx -t && systemctl reload nginx
 ```
 
-**2. Execute Local Development Server:**
+**Updating**
 
 ```bash
-npm run dev
-
+cd /srv/portfolio-src
+git pull
+docker compose up -d --build
+docker image prune -f        # optional: remove the old image
 ```
 
-**3. Compile Production Asset Distribution:**
+### Container hardening
 
-```bash
-npm run build
-
-```
-
----
+- Runs as a non-root user (`nginx-unprivileged`), read-only root filesystem, `no-new-privileges`
+- Published on localhost only; never exposed directly
+- Hashed assets cached for a year (`immutable`); `index.html` always revalidated
+- Security headers (`nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) plus HSTS on the host
+- `/healthz` endpoint used by the Docker healthcheck

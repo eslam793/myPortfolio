@@ -1,0 +1,15 @@
+services:
+  portfolio:
+    build: .
+    image: eslam-portfolio:latest
+    container_name: portfolio
+    restart: unless-stopped
+    # Bound to localhost only: the host Nginx handles TLS and public traffic.
+    # 8010 = Baro, 8011 = personal-mcp, 8012 = portfolio.
+    ports:
+      - "127.0.0.1:8012:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true

@@ -1,81 +1,168 @@
-// src/data/portfolioData.js
+// All site content lives here. Edit this file to update the portfolio;
+// no component code needs to change.
 
-export const profileData = {
-  // Full professional name mapping
-  name: "Eslam Ashraf",
-  title: "Systems & Software Developer",
-  location: "Giza, Egypt",
-
-  // High-impact bio emphasizing hardware-software convergence
-  bio: "Bridging the gap between low-level hardware performance and modern full-stack interfaces. Specialized in building optimized control systems, custom microcontrollers firmware, and rapid application dashboards.",
-
-  // Terminal booting sequence data
+export const profile = {
+  name: 'Eslam Ashraf',
+  handle: 'eslam',
+  title: 'Systems & Software Developer',
+  location: 'Giza, Egypt',
+  bio:
+    'I build things end to end: C++ daemons and ESP32 firmware, FastAPI backends, ' +
+    'Flutter and React front ends, and the Linux servers they run on. Most of what I ' +
+    'ship solves a real problem for me or the people around me, and it runs in production.',
   bootLogs: [
-    "LOADING CORE_PROFILE_MODULES... OK",
-    "FETCHING ACADEMIC_INFO... Faculty of Science, Cairo University [Physics & Meteorology]",
-    "STATUS... Ready to deploy."
-  ]
+    'loading profile ............ ok',
+    'education ... Faculty of Science, Cairo University (Physics & Meteorology)',
+    'day job ..... finance & revenue management, equipment rental & contracting',
+    'status ...... building, shipping, self-hosting',
+  ],
+  // "Currently" list in the about panel. Keep it short and update it often.
+  now: [
+    'Rolling out timesheets and settlements in Elhabib App',
+    'Building the ESP32-S3 desk display for statusHub',
+    'Downscaling CMIP6 projections for the Helwan study',
+  ],
 };
 
-export const skillsData = {
-  // Core programming languages for systems and scripting
-  languages: ["Python", "C++", "PHP", "JavaScript", "HTML/CSS"],
-
-  // GUIs, Web Frameworks, and Embedded UI Libraries
-  frameworks: ["React", "VueJS", "FastAPI", "Flutter", "Qt", "PyQt6", "LVGL"],
-
-  // Database management and Object-Relational Mapping
-  databases: ["PostgreSQL", "MySQL", "SQLite", "SQLAlchemy"],
-
-  // Cloud infrastructure and deployment platforms
-  cloud: ["Google Cloud Platform", "Oracle Cloud", "Heroku", "Render"],
-
-  // Engineering tools, virtualization, and build systems
-  tools: ["Fedora Linux", "KVM / Virt-manager", "Git/GitHub", "LaTeX", "CMake", "Tailwind CSS"],
-
-  // Hardware architectures and low-level development
-  hardware: ["ESP32", "PCB Design", "MicroPython", "Embedded Firmware", "E-Paper & Touch Displays"]
-};
-
-export const projectsData = [
+// Each group renders as one block in the capabilities panel.
+// `accent: true` uses the green chip style.
+export const skillGroups = [
   {
-    id: "statusHub",
-    title: "StatusHub - Control Center",
-    subtitle: "System Resource Monitor",
-    description: "A dark, highly customized system monitoring suite that hooks directly into system resource tracks to map CPU cores, memory limits, and process temperatures in a responsive dashboard interface.",
-    tags: ["React", "Python", "FastAPI", "Tailwind"],
-    githubLink: "https://github.com/eslamemoo/statusHub",
-    complexity: "CRITICAL",
-    status: "ACTIVE", // ACTIVE shows progress bar, DONE hides it completely
-    progress: 85       // Dynamic percentage control (0 - 100)
+    id: 'languages',
+    label: 'languages',
+    items: ['Python', 'C++', 'Dart', 'TypeScript', 'JavaScript', 'SQL', 'Go', 'Rust'],
   },
   {
-    id: "mytools",
-    title: "MyTools Utility",
-    subtitle: "C++/Qt Core Desktop App",
-    description: "A modular, plugin-based utility platform written in C++ and Qt built for fast PDF manipulations and automated image format conversion.",
-    tags: ["C++", "Qt", "CMake"],
-    githubLink: "https://github.com/eslamemoo/MyTools",
-    complexity: "STABLE",
-    status: "DONE",    // Completed project -> No progress bar will render
-    progress: 100
+    id: 'frameworks',
+    label: 'frameworks',
+    items: ['FastAPI', 'React', 'Flutter', 'Qt / PyQt6', 'FTXUI', 'LVGL', 'SQLAlchemy', 'Tailwind CSS'],
   },
   {
-    id: "esp32-reader",
-    title: "ESP32 Hardware Node",
-    subtitle: "Custom E-Paper Reader",
-    description: "Firmware development and UI system architecture using ESP32-S3 and capacitive touch E-paper displays for dedicated system readout metrics.",
-    tags: ["ESP32", "C++", "MicroPython", "Hardware"],
-    githubLink: "https://github.com/eslamemoo/esp32-reader",
-    complexity: "CRITICAL",
-    status: "ACTIVE",  // In active development loop
-    progress: 60
-  }
+    id: 'data',
+    label: 'data & science',
+    items: ['PostgreSQL', 'SQLite', 'MySQL', 'pandas', 'ERA5 / CMIP6', 'ML downscaling'],
+  },
+  {
+    id: 'infra',
+    label: 'infra & tools',
+    items: ['Linux', 'Docker & Compose', 'Nginx', "Let's Encrypt", 'Cloudflare', 'Gitea', 'KVM', 'Git'],
+  },
+  {
+    id: 'hardware',
+    label: 'hardware',
+    accent: true,
+    items: ['ESP32-S3', 'KiCad PCB design', 'SPI / I²C displays', 'Embedded firmware', 'MicroPython'],
+  },
 ];
 
-export const contactData = {
-  email: "eslamashraf3110@gmail.com", // Your active email node
-  phone: "+201156473718",            // Your dynamic mobile line node
-  linkedin: "https://www.linkedin.com/in/eslam-ashraf-e793/",
-  github: "https://github.com/eslamemoo" // Your GitHub repositories link
+// status: 'live' | 'active' | 'research' | 'done'
+// links: optional { live, repo }. Projects without a public repo show "private source".
+export const projects = [
+  {
+    id: 'baro',
+    title: 'Baro',
+    subtitle: 'Gold & currency prices for Egypt',
+    status: 'live',
+    description:
+      'A Flutter Android app (Arabic, dark navy-and-gold UI) backed by my own FastAPI service. ' +
+      'The backend pulls rates from Banque Misr, CIB and the Central Bank of Egypt, averages them, ' +
+      'and stores history in SQLite. It tracks 24k, 21k and 18k gold and has an any-to-any converter.',
+    tags: ['Flutter', 'FastAPI', 'SQLite', 'Docker'],
+  },
+  {
+    id: 'elhabib',
+    title: 'Elhabib App',
+    subtitle: 'Operations system for an equipment-rental office',
+    status: 'live',
+    description:
+      'Replaces the Excel sheets for a heavy-equipment rental and contracting office: employees, ' +
+      'site assignments, attendance, advances, timesheets and settlements, with flexible pay rules ' +
+      'for travel, paid or unpaid leave and rounding. An installable Arabic RTL PWA, in daily use.',
+    tags: ['FastAPI', 'PostgreSQL', 'React', 'TypeScript', 'PWA'],
+  },
+  {
+    id: 'statushub',
+    title: 'statusHub',
+    subtitle: 'Hardware telemetry, from terminal to desk display',
+    status: 'active',
+    description:
+      'A C++ daemon that reads system telemetry and renders a responsive terminal dashboard with FTXUI. ' +
+      'Data streams to a FastAPI and SQLite backend in Docker, which feeds a Flutter Android app. ' +
+      'Next is an ESP32-S3 desk display with gauges and a weather tab.',
+    tags: ['C++', 'FTXUI', 'FastAPI', 'Flutter', 'ESP32'],
+  },
+  {
+    id: 'personal-mcp',
+    title: 'personal-mcp',
+    subtitle: 'A shared logbook for me and my AI assistant',
+    status: 'live',
+    description:
+      'A self-hosted MCP server and REST API that track my projects, daily progress logs, tasks ' +
+      'and an idea inbox, so the assistant always knows where things stand. ' +
+      'SQLite storage, a PWA dashboard, daily backups.',
+    tags: ['Python', 'FastAPI', 'MCP', 'SQLite', 'Docker'],
+  },
+  {
+    id: 'helwan',
+    title: 'Helwan Thermal Comfort',
+    subtitle: 'Co-authored research, Cairo University',
+    status: 'research',
+    description:
+      'How a spa town became an industrial city, and what it did to its climate. The study compares ' +
+      'observatory records from the early 1900s with modern data, then projects outdoor thermal ' +
+      'discomfort to 2041–2060 using ML-downscaled CMIP6 scenarios.',
+    tags: ['Python', 'pandas', 'CMIP6', 'Machine learning'],
+  },
+  {
+    id: 'mylogix',
+    title: 'MyLogix',
+    subtitle: 'Offline-first tasks, journal and notes',
+    status: 'active',
+    description:
+      'A personal Flutter app for Android and Linux: tasks with subtasks, a daily journal and notes, ' +
+      'with Markdown editing, a stats heatmap and proper Arabic/English RTL handling. ' +
+      'All data stays on the device in SQLite.',
+    tags: ['Flutter', 'Riverpod', 'SQLite'],
+  },
+  {
+    id: 'infra',
+    title: 'Self-hosted infrastructure',
+    subtitle: 'The server behind all of the above',
+    status: 'live',
+    description:
+      'An Ubuntu VPS running every service in Docker behind a host Nginx reverse proxy, with ' +
+      'wildcard TLS through Cloudflare DNS. It hosts a Gitea instance, the APIs above, ' +
+      'and this site. Admin panels stay off the public internet.',
+    tags: ['Linux', 'Docker', 'Nginx', 'Gitea', 'Cloudflare'],
+  },
+  {
+    id: 'screener',
+    title: 'Systematic Review Screener',
+    subtitle: 'Desktop tool for researchers, a collaboration',
+    status: 'active',
+    description:
+      'A tool that helps researchers screen papers for systematic reviews, built together with a researcher. ' +
+      'I own the new PyQt6 desktop interface, built in phases with Windows as the main target.',
+    tags: ['Python', 'PyQt6'],
+  },
+  {
+    id: 'mytools',
+    title: 'MyTools',
+    subtitle: 'C++/Qt desktop utility',
+    status: 'done',
+    description:
+      'A modular, plugin-based desktop utility in C++ and Qt for fast PDF manipulation ' +
+      'and batch image-format conversion.',
+    tags: ['C++', 'Qt', 'CMake'],
+  },
+];
+
+export const contact = {
+  email: 'eslamashraf3110@gmail.com',
+  github: 'https://github.com/eslam793',
+  linkedin: 'https://www.linkedin.com/in/eslam-ashraf-e793/',
+};
+
+export const site = {
+  url: 'https://eslamashraf.dev',
 };
