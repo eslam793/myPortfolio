@@ -19,7 +19,7 @@ export default function ProjectCard({ project, index }) {
       initial={reduceMotion ? false : { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay: 0.2 + Math.min(index, 8) * 0.04 }}
-      className="group relative flex flex-col rounded-2xl border border-line bg-panel p-5 transition-all duration-300 hover:border-cyan/50 hover:shadow-glow-cyan md:p-6"
+      className="relative flex flex-col rounded-2xl border border-line bg-panel p-5 md:p-6"
     >
       <div className="mb-4 flex items-center justify-between gap-3">
         <span className="font-mono text-[11px] tracking-[0.15em] text-subtle">~/projects/{project.id}</span>
@@ -46,12 +46,12 @@ export default function ProjectCard({ project, index }) {
 
         <div className="flex items-center gap-3 font-mono text-xs">
           {live && (
-            <a href={live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-accent hover:underline">
+            <a href={live} target="_blank" rel="noreferrer" className="link-hover inline-flex items-center gap-1 text-accent">
               <ExternalLink size={13} aria-hidden="true" /> visit
             </a>
           )}
           {repo ? (
-            <a href={repo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-cyan hover:underline">
+            <a href={repo} target="_blank" rel="noreferrer" className="link-hover inline-flex items-center gap-1.5 text-cyan">
               <img src={githubIcon} alt="" className="h-3.5 w-3.5" /> source
             </a>
           ) : (

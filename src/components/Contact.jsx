@@ -8,12 +8,12 @@ function LinkTile({ href, label, value, icon, external = true }) {
     <a
       href={href}
       {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
-      className="group flex items-center gap-4 rounded-xl border border-line bg-bg/60 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan/50 hover:shadow-glow-cyan"
+      className="interactive flex items-center gap-4 rounded-xl border border-line bg-bg/60 p-4"
     >
       {icon}
       <span className="min-w-0">
         <span className="block font-mono text-[11px] tracking-wider text-subtle">{label}</span>
-        <span className="block truncate text-sm font-medium text-slate-200 group-hover:text-white">{value}</span>
+        <span className="hover-text block truncate text-sm font-medium text-slate-200">{value}</span>
       </span>
     </a>
   );
@@ -32,20 +32,21 @@ export default function Contact({ contact }) {
     }
   };
 
-  const iconClass = 'h-5 w-5 shrink-0 opacity-60 transition-opacity group-hover:opacity-100';
+  const iconClass = 'hover-icon h-5 w-5 shrink-0 opacity-60';
 
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-      <div className="group flex items-center gap-3 rounded-xl border border-line bg-bg/60 p-4 transition-colors hover:border-accent/50">
-        <Mail className="h-5 w-5 shrink-0 text-subtle group-hover:text-accent" aria-hidden="true" />
-        <a href={`mailto:${contact.email}`} className="min-w-0 flex-1">
+      {/* Whole tile opens mailto (stretched link); the copy button sits above it. */}
+      <div className="interactive relative flex items-center gap-4 rounded-xl border border-line bg-bg/60 p-4">
+        <Mail className="hover-icon h-5 w-5 shrink-0 text-subtle opacity-60" aria-hidden="true" />
+        <a href={`mailto:${contact.email}`} className="stretched-link min-w-0 flex-1">
           <span className="block font-mono text-[11px] tracking-wider text-subtle">email</span>
-          <span className="block truncate text-sm font-medium text-slate-200 group-hover:text-white">{contact.email}</span>
+          <span className="hover-text block truncate text-sm font-medium text-slate-200">{contact.email}</span>
         </a>
         <button
           type="button"
           onClick={copyEmail}
-          className="rounded-md border border-line p-1.5 text-subtle transition-colors hover:border-accent/60 hover:text-accent"
+          className="link-hover relative z-10 rounded-md border border-line p-1.5 text-subtle"
           aria-label={copied ? 'Email copied' : 'Copy email address'}
           title={copied ? 'Copied' : 'Copy'}
         >

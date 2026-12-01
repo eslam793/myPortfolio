@@ -91,15 +91,15 @@ export default function App() {
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 font-mono text-xs font-bold text-bg transition-transform hover:-translate-y-0.5"
+                className="interactive inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 font-mono text-xs font-bold text-bg [--hover-color:var(--color-accent)]"
               >
                 <ArrowDown size={14} aria-hidden="true" /> view projects
               </a>
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 rounded-lg border border-line-strong px-4 py-2 font-mono text-xs font-bold text-slate-200 transition-colors hover:border-cyan hover:text-cyan"
+                className="interactive inline-flex items-center gap-2 rounded-lg border border-line-strong px-4 py-2 font-mono text-xs font-bold text-slate-200"
               >
-                <Send size={14} aria-hidden="true" /> get in touch
+                <Send size={14} className="hover-icon" aria-hidden="true" /> <span className="hover-text">get in touch</span>
               </a>
               <span className="inline-flex items-center gap-1.5 font-mono text-xs text-subtle">
                 <MapPin size={13} aria-hidden="true" /> {profile.location}

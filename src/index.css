@@ -15,8 +15,6 @@
 
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Fira Code', monospace;
-
-  --shadow-glow-cyan: 0 0 28px rgba(34, 211, 238, 0.08);
 }
 
 @layer base {
@@ -46,6 +44,99 @@
 
 @utility text-glow {
   text-shadow: 0 0 12px rgba(16, 185, 129, 0.5), 0 0 24px rgba(16, 185, 129, 0.25);
+}
+
+/*
+ * Unified hover system. Every clickable thing uses one of these, so the whole site
+ * reacts the same way on hover and on keyboard focus.
+ *   interactive  clickable surfaces (tiles, buttons): lift + border + glow.
+ *                Tint defaults to cyan; override with [--hover-color:var(--color-accent)].
+ *                Children marked .hover-text / .hover-icon brighten with it.
+ *   link-hover   inline text links and small icon buttons: colour shift only.
+ *   stretched-link  makes a link cover its nearest `relative` parent (a whole tile).
+ */
+@utility interactive {
+  transition-property: translate, border-color, box-shadow, color, background-color;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+
+  & :where(.hover-text, .hover-icon) {
+    transition-property: color, opacity;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      translate: 0 -2px;
+      border-color: color-mix(in srgb, var(--hover-color, var(--color-cyan)) 55%, transparent);
+      box-shadow: 0 0 24px color-mix(in srgb, var(--hover-color, var(--color-cyan)) 18%, transparent);
+    }
+    &:hover .hover-text {
+      color: #fff;
+    }
+    &:hover .hover-icon {
+      opacity: 1;
+      color: var(--hover-color, var(--color-cyan));
+    }
+  }
+
+  &:focus-visible,
+  &:has(.stretched-link:focus-visible) {
+    translate: 0 -2px;
+    border-color: color-mix(in srgb, var(--hover-color, var(--color-cyan)) 55%, transparent);
+    box-shadow: 0 0 24px color-mix(in srgb, var(--hover-color, var(--color-cyan)) 18%, transparent);
+  }
+  &:has(.stretched-link:focus-visible) {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 2px;
+  }
+  &:focus-visible .hover-text,
+  &:has(.stretched-link:focus-visible) .hover-text {
+    color: #fff;
+  }
+  &:focus-visible .hover-icon,
+  &:has(.stretched-link:focus-visible) .hover-icon {
+    opacity: 1;
+    color: var(--hover-color, var(--color-cyan));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &:hover,
+    &:focus-visible,
+    &:has(.stretched-link:focus-visible) {
+      translate: none;
+    }
+  }
+}
+
+@utility link-hover {
+  transition-property: color, border-color;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+
+  @media (hover: hover) {
+    &:hover {
+      color: #fff;
+      border-color: var(--color-line-strong);
+    }
+  }
+  &:focus-visible {
+    color: #fff;
+    border-color: var(--color-line-strong);
+  }
+}
+
+@utility stretched-link {
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  &:focus-visible {
+    outline: none;
+  }
 }
 
 /* Blinking block cursor used by <Prompt>. */
